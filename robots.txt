@@ -1,0 +1,3 @@
+# The pages carry a noindex tag. Crawlers have to be able to read the pages to see it, so only pictures are closed here.
+User-agent: Googlebot-Image
+Disallow: /
