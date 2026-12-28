@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://wangronghan-cmd.github.io/">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="images/favicon.png?v=2">
-<link rel="stylesheet" href="style.css?v=28">
+<link rel="stylesheet" href="style.css?v=29">
 <script>
 /* Opening: the video fills the screen for 2 seconds, then the page appears slowly.
    It is skipped for visitors who ask for less motion and for links to a section. */
@@ -78,6 +78,10 @@ if (!location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').mat
           <p>Trained in fashion design in the Excellence Programme at Wuhan Textile University (BA) and at Politecnico di Milano (MA) with a merit-based Gold Scholarship, Ronghan went on to build two independent designer brands in Milan, YESE STUDIO and LOCOOLLAB, and to show work during the fashion weeks in Milan, Rome and Shanghai. Pattern, fit and material remain the starting point of every wearable.</p>
         </div>
       </details>
+</div>
+<div id="journey">
+<div class="track" role="img" aria-label="A small drawn figure runs along a timeline from year 1 to the middle of year 3 and says: I'm here."><i></i><div class="me"><img src="images/phd-me-body.png" alt=""><img src="images/phd-me-leg-left.png" alt=""><img src="images/phd-me-leg-right.png" alt=""></div><img class="here" src="images/phd-me-here.png" alt=""></div>
+<ol><li><b>Year 1</b> 2024/25</li><li><b>Year 2</b> 2025/26</li><li><b>Year 3</b> 2026/27</li><li><b>Year 4</b> 2027/28</li><li><b>Year 5</b> 2028/29</li></ol>
 </div>
 </section>
 
@@ -330,6 +334,38 @@ if (!location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').mat
   window.addEventListener('scrollend', mark);
   window.addEventListener('hashchange', function () { mark(); setTimeout(mark, 700); });
   mark();
+})();
+/* The drawn figure runs from the start of the PhD to the middle of year 3 and jumps there while it is on the screen. */
+(function () {
+  var box = document.getElementById('journey'), track = box.firstElementChild, line = track.querySelector('i'), me = track.querySelector('.me'), here = track.querySelector('.here'), leg = me.querySelectorAll('img');
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+  var RUN = 3600, HOP = 480, on = false, start = 0;
+  function pose(back, lift, swing, both, squash, words) { /* back: distance still to run, 1 = start of year 1 */
+    var w = track.clientWidth, h = me.offsetHeight, run = back * (w / 2 - h * 0.36);
+    me.style.transform = 'translate(' + (-run) + 'px,' + (-lift * h) + 'px) scaleY(' + squash + ')';
+    leg[1].style.transform = 'rotate(' + (swing + both) + 'deg)'; leg[2].style.transform = 'rotate(' + (-swing - both) + 'deg)';
+    line.style.transform = 'scaleX(' + (1 - run / (w / 2)) + ')'; here.style.opacity = words;
+  }
+  function draw(now) {
+    if (!on) { return; }
+    if (!start) { start = now; }
+    var t = now - start - 300;
+    if (t < 0) { pose(1, 0, 0, 0, 1, 0); }
+    else if (t < RUN) {
+      var p = t / RUN, d = p < 0.75 ? p * 1.12 : 0.84 + 0.16 * (1 - Math.pow(1 - (p - 0.75) / 0.25, 2.1)), a = t / 300 * 2 * Math.PI;
+      pose(1 - d, Math.abs(Math.sin(a)) * 0.045, 26 * Math.sin(a) * Math.min(1, (1 - p) * 12), 0, 1, 0);
+    } else { /* two jumps, a short rest, again */
+      var j = (t - RUN) % (HOP * 4), h = (j % HOP) / HOP, up = j < HOP * 2, words = Math.min(1, (t - RUN) / 350);
+      if (up && h > 0.18) { var q = (h - 0.18) / 0.82; pose(0, 1.05 * q * (1 - q), 0, 20 * Math.sin(Math.PI * q), 1, words); }
+      else { pose(0, 0, 0, 0, up ? 1 - 0.1 * Math.sin(Math.PI * h / 0.18) : 1, words); }
+    }
+    requestAnimationFrame(draw);
+  }
+  pose(1, 0, 0, 0, 1, 0);
+  new IntersectionObserver(function (e) { /* it starts when the line under the feet is in sight */
+    if (e[e.length - 1].isIntersecting && !on) { on = true; requestAnimationFrame(draw); }
+  }, { rootMargin: '0px 0px -30px 0px' }).observe(line);
+  new IntersectionObserver(function (e) { if (!e[e.length - 1].isIntersecting) { on = false; start = 0; pose(1, 0, 0, 0, 1, 0); } }).observe(box);
 })();
 </script>
 </body>
