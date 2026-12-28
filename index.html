@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://wangronghan-cmd.github.io/">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="images/favicon.png?v=2">
-<link rel="stylesheet" href="style.css?v=35">
+<link rel="stylesheet" href="style.css?v=36">
 <script>
 /* Opening: the video fills the screen for 2 seconds, then the page appears slowly.
    It is skipped for visitors who ask for less motion and for links to a section. */
@@ -237,8 +237,7 @@ if (!location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').mat
       <div id="pull">
 <div class="stage"><svg aria-hidden="true"><defs><linearGradient id="film"><stop offset="0"/><stop offset=".5"/><stop offset="1"/></linearGradient></defs><path fill="url(#film)"/></svg><div class="me"><img src="images/phd-me-body.png" alt=""><img src="images/phd-me-leg-left.png" alt=""><img src="images/phd-me-leg-right.png" alt=""></div><svg class="call" viewBox="0 0 300 100" fill="none" stroke="currentColor" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Pull me!"><path d="M18 22L26 92M13 27C40 8 66 22 56 42C50 54 34 58 23 56M68 52C68 72 72 84 84 80C94 76 96 62 96 50C97 62 99 74 107 79M118 12L126 79M139 8L148 77M177 46L181 76M179 60C184 44 196 42 198 54L200 72M199 57C206 38 218 38 222 50C226 60 228 66 233 72M242 56C257 56 271 48 265 38C258 28 241 36 241 54C241 73 259 74 273 62M287 8L289 46M291 66L291.500 66.500"/></svg><button class="end" type="button" role="slider" aria-label="Pull the film" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" aria-valuetext="At rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
 <ol><li><button type="button">Teach</button></li><li><button type="button">Research</button></li><li><button type="button">Work</button></li></ol>
-<p class="say" aria-live="polite"><b>Get in touch</b><span>Pull the film to say what it is about.</span></p>
-<div class="pop"><div><a href="mailto:wangronghan@edu.ulisboa.pt" tabindex="-1">Write an email</a></div></div>
+<div class="say" aria-live="polite"><p class="pop"><b>Get in touch</b><a href="mailto:wangronghan@edu.ulisboa.pt" tabindex="-1">Write an email</a></p><p>Pull the film to say what it is about.</p></div>
 </div>
 <p class="mail"><a href="mailto:wangronghan@edu.ulisboa.pt">wangronghan<wbr>@edu.ulisboa.pt</a></p>
       <div class="places">
@@ -383,7 +382,7 @@ if (!location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').mat
     end.style.transform = 'translate(' + x + 'px,' + (s.y - tail * s.h) + 'px)'; me.style.transform = 'translateY(' + (-lift * s.h) + 'px) rotate(' + (q * 5) + 'deg)'; leg[1].style.transform = 'rotate(' + lift * 75 + 'deg)'; leg[2].style.transform = 'rotate(' + -lift * 75 + 'deg)';
     n = Math.max(0, Math.min(3, Math.round(q * 3)));
     if (n !== shown) {
-      shown = n; say.firstChild.textContent = words[n][0]; say.lastChild.textContent = words[n][1];
+      shown = n; pop.firstChild.textContent = words[n][0]; say.lastChild.textContent = words[n][1];
       mail.setAttribute('href', n ? address + '?subject=' + encodeURIComponent(words[n][2]) + '&body=' + encodeURIComponent('Hello Ronghan,\r\n\r\n') : address); if (n) { write.setAttribute('href', mail.getAttribute('href')); write.textContent = words[n][3]; write.style.backgroundColor = ['', '#3c7526', '#14705d', '#1e5cb2'][n]; }
       end.setAttribute('aria-valuenow', n); end.setAttribute('aria-valuetext', n ? words[n][0] : 'At rest');
       marks.forEach(function (l, i) { l.className = i === n - 1 ? 'on' : ''; });
