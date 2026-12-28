@@ -127,15 +127,16 @@ dialog[open] { display: grid; grid-template-rows: minmax(0,1fr) auto auto; justi
 @media (max-width: 480px) { .folio .bar a { font-size: 14px; white-space: nowrap; } }
 /* the video fills the whole screen, title and menu stand on it in white until it has been scrolled past.
    Safari on the phone gives its top bar the colour of the page behind (set in the script), the video starts in the same colour. */
-.home { --bars: calc(64px + 1.2 * min(20px, 5vw)); } .home main { background: var(--page); }
-.home h1 { position: relative; z-index: 3; } .home #about { margin-top: calc(-1 * var(--bars)); }
-.home .video video { aspect-ratio: auto; height: 100vh; height: 100lvh; min-height: 320px; }
-.home .cap { bottom: 24px; bottom: calc(100lvh - 100svh + 22px); }
-.home .video::after { background: linear-gradient(#4a4845, rgba(74,72,69,.55) 9%, rgba(74,72,69,0) 24%, rgba(14,14,14,0) 52%, rgba(14,14,14,.56) 76%, rgba(14,14,14,.66)); }
-.home .video button { padding-top: calc(var(--bars) + 12px); }
-.home header.over { color: #fff; } .home header.over .bar { background: transparent; } .home header.over a { color: #fff; }
+.home { --deep: 74,72,69; } .folio { --deep: 43,42,42; }
+.full { --bars: calc(64px + 1.2 * min(20px, 5vw)); } .full main { background: var(--page); }
+.full header :is(h1, .h1) { position: relative; z-index: 3; } .full .top { padding-bottom: 0; margin-top: calc(-1 * var(--bars)); }
+.full .video video { aspect-ratio: auto; height: 100vh; height: 100lvh; min-height: 320px; }
+.full .cap { bottom: 24px; bottom: calc(100lvh - 100svh + 22px); }
+.full .video::after { background: linear-gradient(rgb(var(--deep)), rgba(var(--deep),.55) 9%, rgba(var(--deep),0) 24%, rgba(14,14,14,0) 52%, rgba(14,14,14,.56) 76%, rgba(14,14,14,.66)); }
+.full .video button { padding-top: calc(var(--bars) + 12px); }
+.full header.over { color: #fff; } .full header.over .bar { background: transparent; } .full header.over a { color: #fff; }
 @media (min-width: 1000px) {
-  .home { --bars: 48px; } .home h1 { position: static; } .home .cap { bottom: clamp(28px, 5vh, 56px); }
-  .home .video::after { background: linear-gradient(rgba(14,14,14,.5), rgba(14,14,14,0) 22%, rgba(14,14,14,0) 34%, rgba(14,14,14,.24) 60%, rgba(14,14,14,.62)); }
-  .home header.over { background: transparent; } .home header .bar { background: transparent; }
+  .full { --bars: 48px; } .full header :is(h1, .h1) { position: static; } .full .cap { bottom: clamp(28px, 5vh, 56px); }
+  .full .video::after { background: linear-gradient(rgba(14,14,14,.5), rgba(14,14,14,0) 22%, rgba(14,14,14,0) 34%, rgba(14,14,14,.24) 60%, rgba(14,14,14,.62)); }
+  .full header.over { background: transparent; } .full header .bar { background: transparent; }
 }

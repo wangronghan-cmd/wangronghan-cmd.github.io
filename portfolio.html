@@ -11,11 +11,11 @@
 <meta property="og:image" content="images/portfolio/yese-green-cris-elizabeth.jpg">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=24">
 </head>
-<body class="folio">
+<body class="folio full">
 <a class="skip" href="#yese">Skip to content</a>
-<header>
+<header class="over">
   <p class="h1"><a href="index.html">Research Portfolio by Ronghan Wang</a></p>
   <nav class="bar" aria-label="Sections"><ul><li><a href="index.html">Research</a></li><li><a href="#yese">YESE STUDIO</a></li><li class="wide"><a href="#mood">MOOD</a></li><li><a href="#locoollab">LOCOOLLAB</a></li><li><a href="#space">Pop-ups</a></li></ul></nav>
 </header>
@@ -24,7 +24,15 @@
 <main>
 
 <section class="top">
-  <p class="statement">Before my PhD I worked as a fashion designer in Milan with two brands of my own. I was the chief designer of both, and I also worked on product development, photography and image planning.</p>
+  <figure class="video">
+    <video id="cover" autoplay muted loop playsinline preload="auto" poster="images/portfolio-poster.jpg" width="1920" height="1080"
+      aria-label="A model sitting next to bags, a small bag on a pearl chain, a pink bag under a baguette, a man with bags and an exercise ball, an orange and a taupe bag, hands punching leather, a finished bag, and a pop-up store in Milan with bags in many colours">
+      <source src="video/portfolio-phone.mp4" type="video/mp4" media="(orientation: portrait)">
+      <source src="video/portfolio.mp4" type="video/mp4">
+    </video>
+    <div class="cap"><h2>Before my PhD I worked as a fashion designer in Milan with two brands of my own.</h2><p>I was the chief designer of both, and I also worked on product development, photography and image planning.</p></div>
+    <button type="button" id="playpause" aria-label="Pause video"></button>
+  </figure>
 </section>
 
 <section class="tint">
@@ -186,14 +194,31 @@
     films.forEach(function (f) { f.muted = true; eye.observe(f); });
   }
 
+  /* the video at the top: a tap pauses it, "Play video" shows how to go on */
+  var v = document.getElementById('cover'), b = document.getElementById('playpause');
+  function label() { b.textContent = v.paused ? 'Play video' : ''; b.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video'); }
+  if (still) { v.removeAttribute('autoplay'); v.pause(); }
+  b.addEventListener('click', function () { if (v.paused) { v.play(); } else { v.pause(); } });
+  v.addEventListener('play', label);
+  v.addEventListener('pause', label);
+  label();
+
+  var hd = document.querySelector('header'), hero = document.querySelector('.top');
   var links = [].slice.call(document.querySelectorAll('.bar li a[href^="#"]'));
   var parts = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
   function mark() {
+    var over = hero.getBoundingClientRect().bottom > 60;
+    hd.classList.toggle('over', over);
+    document.documentElement.style.backgroundColor = over ? '#2b2a2a' : '';
+    document.querySelector('meta[name=theme-color]').content = over ? '#2b2a2a' : '#ffffff';
     var at = -1;
     parts.forEach(function (p, i) { if (p.getBoundingClientRect().top < window.innerHeight * 0.4) { at = i; } });
     links.forEach(function (a, i) { if (i === at) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); } });
   }
   window.addEventListener('scroll', mark, { passive: true });
+  window.addEventListener('resize', mark);
+  window.addEventListener('scrollend', mark);
+  window.addEventListener('hashchange', function () { mark(); setTimeout(mark, 700); });
   mark();
 })();
 </script>
