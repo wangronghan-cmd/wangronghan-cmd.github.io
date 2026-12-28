@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://wangronghan-cmd.github.io/">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=10">
 <script>
 /* Opening: the video fills the screen for 2.2 seconds, then the page appears slowly.
    It is skipped for visitors who ask for less motion and for links to a section. */
@@ -37,7 +37,7 @@ if (!location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').mat
 <a class="skip" href="#about">Skip to content</a>
 
 <header>
-  <h1>Ronghan Wang</h1>
+  <h1>Research Portfolio by Ronghan Wang</h1>
   <nav class="bar" aria-label="Sections"><ul><li class="wide"><a href="#person">About</a></li><li><a href="#research">Research</a></li><li><a href="#publications">Publications</a></li><li class="wide"><a href="#background">Background</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="#contact">Contact</a></li></ul></nav>
 </header>
 
@@ -87,7 +87,7 @@ if (!location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').mat
   </figure>
   <img src="images/mechanochromic-film-on-strap.jpg" width="1000" height="1400" loading="lazy" alt="A hand in black textile finger straps while a small piece of green mechanochromic film is placed on the index finger.">
   <button type="button" class="drawing" id="glovebutton" aria-label="Pause or play the drawing of prototype v3, a glove whose film turns from green to blue">
-    <video id="glove" muted loop playsinline preload="none" poster="images/glove-v3.jpg" width="900" height="900" tabindex="-1"><source src="video/glove-v3.mp4?v=2" type="video/mp4"></video>
+    <video id="glove" muted loop playsinline preload="none" poster="images/glove-v3.jpg?v=2" width="900" height="900" tabindex="-1"><source src="video/glove-v3.mp4?v=3" type="video/mp4"></video>
     <span id="glovelabel" hidden>Play video</span>
   </button>
 </div>
@@ -273,7 +273,12 @@ if (!location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').mat
   gb.addEventListener('click', function () { stopped = !stopped; glove(); });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting) { g.preload = 'auto'; } }, { rootMargin: '800px 0px' }).observe(gb); /* load it shortly before it is reached */
-    new IntersectionObserver(function (e) { onscreen = e[e.length - 1].isIntersecting; if (!onscreen) { stopped = still; } glove(); }, { threshold: 0.2 }).observe(gb);
+    new IntersectionObserver(function (e) { /* starts from the exploded view each time half of it is in sight */
+      var x = e[e.length - 1], r = x.intersectionRatio;
+      if (r >= 0.5 || x.intersectionRect.height >= window.innerHeight * 0.5) { onscreen = true; }
+      else if (r < 0.1) { onscreen = false; stopped = still; if (g.readyState) { g.currentTime = 0; } }
+      glove();
+    }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5] }).observe(gb);
   }
 
   /* opening */
