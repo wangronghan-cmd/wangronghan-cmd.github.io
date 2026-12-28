@@ -13,9 +13,9 @@
 <meta property="og:url" content="https://wangronghan-cmd.github.io/">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=26">
+<link rel="stylesheet" href="style.css?v=27">
 <script>
-/* Opening: the video fills the screen for 1.7 seconds, then the page appears slowly.
+/* Opening: the video fills the screen for 2 seconds, then the page appears slowly.
    It is skipped for visitors who ask for less motion and for links to a section. */
 if (!location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   var bar = document.querySelector('meta[name=theme-color]');
@@ -31,8 +31,8 @@ if (!location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').mat
 <body class="home full">
 <div class="intro" aria-hidden="true">
   <video id="intro" muted playsinline preload="auto" tabindex="-1">
-    <source src="video/intro-phone.mp4?v=4" type="video/mp4" media="(orientation: portrait)">
-    <source src="video/intro.mp4?v=4" type="video/mp4">
+    <source src="video/intro-phone.mp4?v=5" type="video/mp4" media="(orientation: portrait)">
+    <source src="video/intro.mp4?v=5" type="video/mp4">
   </video>
   <script>document.getElementById('intro').poster = window.matchMedia('(orientation: portrait)').matches ? 'images/intro-phone-poster.jpg?v=2' : 'images/intro-poster.jpg?v=3';</script>
   <p><b>Ronghan Wang</b> Research portfolio</p>
@@ -290,7 +290,7 @@ if (!location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').mat
 
   /* opening */
   var root = document.documentElement, intro = document.getElementById('intro'), left = false;
-  var FULL = 1.7, FADE = 0.8; /* seconds: full-screen video, then the fade (keep FADE equal to .intro in style.css) */
+  var FULL = 2.0, FADE = 0.8; /* seconds: full-screen video, then the fade (keep FADE equal to .intro in style.css) */
   function leave() {
     if (left) { return; }
     left = true;

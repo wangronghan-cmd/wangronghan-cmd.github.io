@@ -25,7 +25,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .intro::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(14,14,14,0) 44%, rgba(14,14,14,.3) 60%, rgba(14,14,14,.62) 88%), radial-gradient(ellipse 70% 42% at 50% 35%, rgba(14,14,14,0) 25%, rgba(14,14,14,.3) 72%, rgba(14,14,14,.66) 112%, rgba(14,14,14,.86) 165%); }
 .intro p { position: absolute; z-index: 1; left: var(--x); right: var(--x); top: 57%; margin: 0; color: #fff; text-align: center; font-size: 20px; line-height: 1.4; } .intro p { transition: opacity .3s ease-out; } .leaving .intro p { opacity: 0; } .intro b { display: block; font: var(--headw) 46px/1.08 var(--head); letter-spacing: var(--track); margin-bottom: 8px; }
 /* first the name, then the logos in the same place */
-.opening .intro p { opacity: 0; animation: nameout .85s ease-in-out; } .intro .logos { animation: logosin 1.05s ease-in-out; }
+.opening .intro p { opacity: 0; animation: nameout .95s ease-in-out; } .intro .logos { animation: logosin 1.15s ease-in-out; }
 @keyframes nameout { 0%, 76% { opacity: 1; } 100% { opacity: 0; } } @keyframes logosin { 0%, 76% { opacity: 0; } 100% { opacity: 1; } }
 .logos { display: flex; flex-wrap: wrap; align-items: center; } .logos img { width: auto; }
 .intro .logos { position: absolute; z-index: 1; left: 0; right: 0; top: calc(50% + max(15.9vh, 28.3vw)); transform: translateY(-50%); flex-wrap: nowrap; justify-content: center; align-items: center; gap: 2.6vw; transition: opacity .3s ease-out; }
