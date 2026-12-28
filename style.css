@@ -84,7 +84,7 @@ summary::after { content: "+"; font: 300 28px/1 var(--body); } details[open] > s
 .lead { margin-bottom: 26px; } .lead h2 { margin-bottom: 4px; } .lead > p { margin-top: 12px; }
 /* stockists: one picture and the store names for each country */
 .stock { display: grid; gap: 22px; padding-bottom: var(--y); } .stock > div { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; } .stock img { width: 100%; height: auto; display: block; }
-.stock h3 { font-size: 20px; line-height: 1.2; margin: 0 0 8px; } .stock ul { list-style: none; margin: 0; padding: 0; } .stock li { font-size: 14px; line-height: 1.35; margin: 0 0 6px; }
+.stock h3 { font-size: 20px; line-height: 1.2; margin: 0 0 8px; } .stock ul { list-style: none; margin: 0; padding: 0; } .stock ul + h3 { margin-top: 20px; } .stock li { font-size: 14px; line-height: 1.35; margin: 0 0 6px; }
 .gallery { padding-bottom: 0; } .row { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin: 0 calc(-1 * var(--x)) 3px; } .gallery .row:last-child { margin-bottom: 0; }
 .row button { min-width: 0; padding: 0; border: 0; background: none; display: block; cursor: zoom-in; } .row :is(img, video) { height: 100%; aspect-ratio: 4/5; } :is(.row.n3, .row.n5) > :first-child { grid-column: 1 / -1; } :is(.row.n3, .row.n5) > :first-child :is(img, video) { aspect-ratio: auto; } .row.n1 > * { grid-column: 1 / -1; } .row.n1 :is(img, video) { aspect-ratio: auto; }
 .foot { padding: 34px var(--x) 40px; } .foot p + p { margin-top: 12px; }
