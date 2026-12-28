@@ -86,7 +86,7 @@ dialog[open] { display: grid; grid-template-rows: minmax(0,1fr) auto auto; justi
 .mail { font-size: 25px; line-height: 1.3; margin-bottom: 14px; } .places { margin-top: 22px; } .places p + p { margin-top: 14px; } footer { margin-top: 34px; }
 .support { margin-top: 36px; padding-top: 26px; border-top: 1px solid var(--line); font-size: 15px; }
 .support .logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 22px; margin-top: 24px; } .support img { height: auto; object-fit: contain; width: 96px; max-width: 100%; }
-.support img[src*="republica"] { width: 82px; } .support img[src*="portugal"] { width: 66px; } .support img[src*="eu.png"] { width: 104px; } .support img[src*="lisbon"] { width: 108px; } .support img[src*="vienna"] { width: 88px; }
+.support img[src*="portugal"] { width: 66px; } .support img[src*="eu.png"] { width: 104px; } .support img[src*="lisbon"] { width: 108px; } .support img[src*="vienna"] { width: 88px; } .support img[src*="ciaud"] { width: 58px; }
 @media (max-width: 370px) { h1 { font-size: 36px; } .bar a { font-size: 15px; } .mail { font-size: 22px; } .statement { font-size: 28px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
