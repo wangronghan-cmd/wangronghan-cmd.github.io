@@ -339,7 +339,7 @@ if (!location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').mat
 (function () {
   var box = document.getElementById('journey'), track = box.firstElementChild, line = track.querySelector('i'), me = track.querySelector('.me'), here = track.querySelector('.here'), leg = me.querySelectorAll('img');
   if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
-  var RUN = 3600, HOP = 480, on = false, start = 0;
+  var RUN = 2400, HOP = 480, on = false, start = 0;
   function pose(back, lift, swing, both, squash, words) { /* back: distance still to run, 1 = start of year 1 */
     var w = track.clientWidth, h = me.offsetHeight, run = back * (w / 2 - h * 0.36);
     me.style.transform = 'translate(' + (-run) + 'px,' + (-lift * h) + 'px) scaleY(' + squash + ')';
@@ -352,7 +352,7 @@ if (!location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').mat
     var t = now - start - 300;
     if (t < 0) { pose(1, 0, 0, 0, 1, 0); }
     else if (t < RUN) {
-      var p = t / RUN, d = p < 0.75 ? p * 1.12 : 0.84 + 0.16 * (1 - Math.pow(1 - (p - 0.75) / 0.25, 2.1)), a = t / 300 * 2 * Math.PI;
+      var p = t / RUN, d = p < 0.75 ? p * 1.12 : 0.84 + 0.16 * (1 - Math.pow(1 - (p - 0.75) / 0.25, 2.1)), a = t / 220 * 2 * Math.PI;
       pose(1 - d, Math.abs(Math.sin(a)) * 0.045, 26 * Math.sin(a) * Math.min(1, (1 - p) * 12), 0, 1, 0);
     } else { /* two jumps, a short rest, again */
       var j = (t - RUN) % (HOP * 4), h = (j % HOP) / HOP, up = j < HOP * 2, words = Math.min(1, (t - RUN) / 350);
