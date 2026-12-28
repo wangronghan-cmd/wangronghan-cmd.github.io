@@ -114,3 +114,4 @@ dialog[open] { display: grid; grid-template-rows: minmax(0,1fr) auto auto; justi
   .intro .logos img { height: min(6vw, 12vh, 54px); }
 }
 @media (min-width: 1000px) { header { display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 3; padding: 0 var(--x); background: var(--page); } h1, .h1 { font-size: 22px; padding: 0; white-space: nowrap; } .bar { position: static; } .bar ul { padding: 0; } }
+@media (max-width: 480px) { .folio .bar a { font-size: 14px; white-space: nowrap; } }
