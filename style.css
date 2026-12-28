@@ -18,7 +18,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .skip { position: absolute; left: -9999px; } .skip:focus { left: 12px; top: 12px; z-index: 9; background: #fff; padding: 6px 10px; }
 
 .intro { display: none; }
-.opening:not(.leaving), .opening:not(.leaving) body { background: #0d0d0d; }
+.opening:not(.leaving), .opening:not(.leaving) body { background: #7c7973; }
 .opening .intro { display: block; position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: max(100%, 100lvh); z-index: 10; background: #7c7973; transition: opacity 1.5s ease-in-out; } .leaving .intro { opacity: 0; pointer-events: none; }
 .intro video { width: 100%; height: 100%; filter: brightness(1.1) contrast(1.06) saturate(1.12); }
 /* light circle on the hands, dark towards the edges and under the name */
@@ -31,6 +31,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .intro .logos { position: absolute; z-index: 1; left: 0; right: 0; top: calc(50% + max(15.9vh, 28.3vw)); transform: translateY(-50%); flex-wrap: nowrap; justify-content: center; align-items: center; gap: 2.6vw; transition: opacity .5s ease-out; }
 .leaving .intro p, .leaving .intro .logos { animation: none; opacity: 0; }
 .intro .logos img { height: min(7.2vw, 54px); margin: 0; }
+/* phones: Safari cuts off fixed elements at its bars, so the opening is a normal part of the page, taller than the screen, and the page starts 70px further down */
+@media (max-width: 600px) and (orientation: portrait) {
+  .opening { scroll-behavior: auto; } .opening .intro { position: absolute; top: 0; bottom: auto; height: calc(100vh + 150px); height: calc(100lvh + 150px); } .leaving .intro { top: -70px; }
+  .intro .logos { top: calc(50% + max(15.9%, 28.3vw)); }
+  .opening:not(.leaving) header { visibility: hidden; } .opening:not(.leaving) .bar { position: static; }
+}
 @media print { .opening .intro { display: none; } }
 
 /* name and menu */
@@ -48,7 +54,6 @@ section { padding: var(--y) var(--x); } .tint { background: var(--tint); }
 .cap { position: absolute; z-index: 1; left: var(--x); right: var(--x); bottom: 16px; color: #fff; } .cap h2 { font-size: 24px; line-height: 1.12; margin-bottom: 6px; text-wrap: balance; } .cap p { font-size: 15px; line-height: 1.4; text-wrap: balance; }
 .video button { position: absolute; z-index: 2; inset: 0; width: 100%; display: flex; justify-content: flex-end; align-items: flex-start; padding: 14px var(--x); border: 0; background: none; color: #fff; font: 15px var(--body); cursor: pointer; }
 #about { padding-bottom: 0; }
-@media (max-width: 600px) { .video video { aspect-ratio: 4/5; } .video::after { background: linear-gradient(rgba(14,14,14,0) 58%, rgba(14,14,14,.6) 88%); } }
 .statement { font-size: 31px; line-height: 1.16; margin-top: 34px; text-wrap: balance; }
 
 /* portrait and the four greetings side by side */
@@ -120,10 +125,17 @@ dialog[open] { display: grid; grid-template-rows: minmax(0,1fr) auto auto; justi
 }
 @media (min-width: 1000px) { header { display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 3; padding: 0 var(--x); background: var(--page); } h1, .h1 { font-size: 22px; padding: 0; white-space: nowrap; } .bar { position: static; } .bar ul { padding: 0; } }
 @media (max-width: 480px) { .folio .bar a { font-size: 14px; white-space: nowrap; } }
-/* computers: the video fills the whole window, title and menu stand on it in white until it has been scrolled past */
+/* the video fills the whole screen, title and menu stand on it in white until it has been scrolled past.
+   Safari on the phone gives its top bar the colour of the page behind (set in the script), the video starts in the same colour. */
+.home { --bars: calc(64px + 1.2 * min(20px, 5vw)); } .home main { background: var(--page); }
+.home h1 { position: relative; z-index: 3; } .home #about { margin-top: calc(-1 * var(--bars)); }
+.home .video video { aspect-ratio: auto; height: 100vh; height: 100lvh; min-height: 320px; }
+.home .cap { bottom: 24px; bottom: calc(100lvh - 100svh + 22px); }
+.home .video::after { background: linear-gradient(#4a4845, rgba(74,72,69,.55) 9%, rgba(74,72,69,0) 24%, rgba(14,14,14,0) 52%, rgba(14,14,14,.56) 76%, rgba(14,14,14,.66)); }
+.home .video button { padding-top: calc(var(--bars) + 12px); }
+.home header.over { color: #fff; } .home header.over .bar { background: transparent; } .home header.over a { color: #fff; }
 @media (min-width: 1000px) {
-  .home #about { margin-top: -48px; } .home .video video { height: 100vh; min-height: 420px; }
+  .home { --bars: 48px; } .home h1 { position: static; } .home .cap { bottom: clamp(28px, 5vh, 56px); }
   .home .video::after { background: linear-gradient(rgba(14,14,14,.5), rgba(14,14,14,0) 22%, rgba(14,14,14,0) 34%, rgba(14,14,14,.24) 60%, rgba(14,14,14,.62)); }
-  .home .video button { padding-top: 64px; }
-  .home header.over { background: transparent; color: #fff; } .home header .bar { background: transparent; } .home header.over a { color: #fff; }
+  .home header.over { background: transparent; } .home header .bar { background: transparent; }
 }

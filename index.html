@@ -13,15 +13,18 @@
 <meta property="og:url" content="https://wangronghan-cmd.github.io/">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=22">
 <script>
 /* Opening: the video fills the screen for 2.2 seconds, then the page appears slowly.
    It is skipped for visitors who ask for less motion and for links to a section. */
 if (!location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   var bar = document.querySelector('meta[name=theme-color]');
   document.documentElement.className = 'opening';
+  var tall = window.matchMedia('(max-width: 600px) and (orientation: portrait)').matches;
+  var down = function (y) { if (tall) { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); } };
+  if (tall && 'scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
   bar.content = '#7c7973'; /* the bars of the phone browser take the colour of the video */
-  setTimeout(function () { document.documentElement.className = ''; bar.content = '#ffffff'; }, 8000);
+  setTimeout(function () { if (document.documentElement.className) { document.documentElement.className = ''; down(0); } }, 8000);
 }
 </script>
 </head>
@@ -33,6 +36,7 @@ if (!location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').mat
   </video>
   <script>document.getElementById('intro').poster = window.matchMedia('(orientation: portrait)').matches ? 'images/intro-phone-poster.jpg' : 'images/intro-poster.jpg?v=2';</script>
   <p><b>Ronghan Wang</b> Research portfolio</p>
+  <script>if (document.documentElement.className) { down(70); }</script>
   <div class="logos"><img src="images/logos/fct-white.png" width="700" height="180" alt=""><img src="images/logos/lisbon-white.png" width="577" height="123" alt=""><img src="images/logos/vienna-white.png" width="660" height="180" alt=""></div>
 </div>
 
@@ -49,7 +53,7 @@ if (!location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').mat
   <figure class="video">
     <video id="cover" autoplay muted loop playsinline preload="auto" poster="images/cover-poster.jpg" width="1920" height="1080"
       aria-label="Hands stretching a colour-changing film, then wearing the first and second finger prototypes while bending and gripping">
-      <source src="video/cover-phone.mp4?v=2" type="video/mp4" media="(max-width: 600px)">
+      <source src="video/cover-phone.mp4?v=3" type="video/mp4" media="(orientation: portrait)">
       <source src="video/cover.mp4" type="video/mp4">
     </video>
     <div class="cap"><h2>Mechanochromic smartwear for the moving body</h2><p>I design wearable textiles that change colour as the body moves, without batteries, sensors or screens.</p></div>
@@ -292,12 +296,15 @@ if (!location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').mat
     try { v.currentTime = 0; } catch (e) {}
     if (v.autoplay) { v.play().catch(function () {}); }
     root.classList.add('leaving');
-    document.querySelector('meta[name=theme-color]').content = '#ffffff';
-    setTimeout(function () { root.classList.remove('opening', 'leaving'); intro.pause(); }, FADE * 1000 + 100);
+    down(0);
+    mark();
+    setTimeout(function () { root.classList.remove('opening', 'leaving'); intro.pause(); if ('scrollRestoration' in history) { history.scrollRestoration = 'auto'; } }, FADE * 1000 + 100);
   }
   if (root.classList.contains('opening')) {
     intro.play().catch(function () {});
+    down(70);
     intro.addEventListener('playing', function () {
+      if (!left) { down(70); }
       var tick = setInterval(function () { if (intro.currentTime >= FULL) { leave(); } if (left) { clearInterval(tick); } }, 40);
     }, { once: true });
     intro.querySelector('source:last-of-type').addEventListener('error', leave); /* video file cannot be loaded: go straight to the page */
@@ -309,7 +316,10 @@ if (!location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').mat
   var parts = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
   var hd = document.querySelector('header'), hero = document.getElementById('about');
   function mark() {
-    hd.classList.toggle('over', hero.getBoundingClientRect().bottom > 60);
+    var over = hero.getBoundingClientRect().bottom > 60;
+    hd.classList.toggle('over', over);
+    root.style.backgroundColor = over ? '#4a4845' : '';
+    if (root.className !== 'opening') { document.querySelector('meta[name=theme-color]').content = over ? '#4a4845' : '#ffffff'; }
     var now = 0;
     parts.forEach(function (p, i) { if (p.getBoundingClientRect().top < window.innerHeight * 0.4) { now = i; } });
     links.forEach(function (a, i) { if (i === now) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); } });
