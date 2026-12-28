@@ -45,10 +45,10 @@ section { padding: var(--y) var(--x); } .tint { background: var(--tint); }
 .top { padding-top: 0; }
 .video { position: relative; margin: 0 calc(-1 * var(--x)); } .video video { aspect-ratio: 16/9; }
 .video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(14,14,14,0) 10%, rgba(14,14,14,.2) 45%, rgba(14,14,14,.62)); }
-.video .statement { position: absolute; z-index: 1; left: var(--x); right: var(--x); bottom: 24px; margin: 0; color: #fff; font-size: 29px; }
+.cap { position: absolute; z-index: 1; left: var(--x); right: var(--x); bottom: 16px; color: #fff; } .cap h2 { font-size: 24px; line-height: 1.12; margin-bottom: 6px; text-wrap: balance; } .cap p { font-size: 15px; line-height: 1.4; text-wrap: balance; }
 .video button { position: absolute; z-index: 2; inset: 0; width: 100%; display: flex; justify-content: flex-end; align-items: flex-start; padding: 14px var(--x); border: 0; background: none; color: #fff; font: 15px var(--body); cursor: pointer; }
 #about { padding-bottom: 0; }
-@media (max-width: 600px) { .video video { aspect-ratio: 4/5; } }
+@media (max-width: 600px) { .video video { aspect-ratio: 4/5; } .video::after { background: linear-gradient(rgba(14,14,14,0) 58%, rgba(14,14,14,.6) 88%); } }
 .statement { font-size: 31px; line-height: 1.16; margin-top: 34px; text-wrap: balance; }
 
 /* portrait and the four greetings side by side */
@@ -91,7 +91,7 @@ dialog[open] { display: grid; grid-template-rows: minmax(0,1fr) auto auto; justi
 .support { margin-top: 36px; padding-top: 26px; border-top: 1px solid var(--line); font-size: 15px; }
 .support .logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 22px; margin-top: 24px; } .support img { height: auto; object-fit: contain; width: 96px; max-width: 100%; }
 .support img[src*="portugal"] { width: 66px; } .support img[src*="eu.png"] { width: 104px; } .support img[src*="lisbon"] { width: 108px; } .support img[src*="vienna"] { width: 88px; } .support img[src*="ciaud"] { width: 58px; }
-@media (max-width: 370px) { .bar a { font-size: 15px; } .mail { font-size: 22px; } .statement, .video .statement { font-size: 27px; } }
+@media (max-width: 370px) { .bar a { font-size: 15px; } .mail { font-size: 22px; } .statement { font-size: 27px; } .cap h2 { font-size: 22px; } .cap p { font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* tablets and computers */
@@ -101,7 +101,7 @@ dialog[open] { display: grid; grid-template-rows: minmax(0,1fr) auto auto; justi
   .bar ul { justify-content: flex-start; gap: clamp(18px, 2.6vw, 36px); }
   .statement { font-size: 52px; line-height: 1.1; margin-top: 72px; max-width: 18em; }
   .support .logos { gap: 24px 40px; justify-content: start; grid-template-columns: repeat(3, auto); }
-  .video video { aspect-ratio: auto; height: min(56.25vw, calc(100vh - 48px)); min-height: 320px; } .video .statement { bottom: clamp(28px, 5vh, 56px); font-size: clamp(32px, 4.2vw, 64px); }
+  .video video { aspect-ratio: auto; height: min(56.25vw, calc(100vh - 48px)); min-height: 320px; } .cap { bottom: clamp(28px, 5vh, 56px); } .cap h2 { font-size: clamp(38px, 4.6vw, 72px); margin-bottom: clamp(12px, 1.2vw, 20px); max-width: 14em; } .cap p { font-size: clamp(18px, 1.5vw, 24px); line-height: 1.45; }
   section:not(.top):not(#research):not(.gallery) { display: grid; grid-template-columns: 1fr 2fr; gap: 0 48px; } section > :not(h2):not(.h2):not(.four) { grid-column: 2; }
   .person > img { grid-column: 1 !important; grid-row: 1 / 3; } .person .hello { grid-column: 2; flex-direction: row; justify-content: flex-start; gap: 28px; margin-bottom: 20px; } .person > div p { max-width: 36em; } .person > div { grid-column: 2; }
   .rows > li { display: grid; grid-template-columns: 9.5em 1fr; gap: 24px; } .lines b, summary { font-size: 22px; } summary small { font-size: 16px; }
