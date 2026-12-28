@@ -144,3 +144,8 @@ dialog[open] { display: grid; grid-template-rows: minmax(0,1fr) auto auto; justi
   .full .video::after { background: linear-gradient(rgba(14,14,14,.5), rgba(14,14,14,0) 22%, rgba(14,14,14,0) 34%, rgba(14,14,14,.24) 60%, rgba(14,14,14,.62)); }
   .full header.over { background: transparent; } .full header .bar { background: transparent; }
 }
+/* wide screens: title on two lines, sentence on one, low on the picture, so that the video can be seen */
+@media (min-width: 760px) and (orientation: landscape) {
+  .full .cap { right: 40px; bottom: clamp(22px, 4vh, 44px); } .full .cap h2 { font-size: clamp(30px, 2.9vw, 52px); line-height: 1.12; margin-bottom: 10px; max-width: 17em; } .full .cap p { font-size: clamp(18px, 1.35vw, 24px); line-height: 1.4; }
+  .full .video::after { background: linear-gradient(rgba(14,14,14,.5), rgba(14,14,14,0) 18%, rgba(14,14,14,0) 60%, rgba(14,14,14,.42) 82%, rgba(14,14,14,.68)); }
+}
