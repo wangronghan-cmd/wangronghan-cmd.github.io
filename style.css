@@ -179,3 +179,15 @@ section > #journey#journey { --h: 78px; grid-column: 1 / -1; min-width: 0; margi
 @media (max-width: 380px) { #pull { --h: 80px; } #pull li button { font-size: 13.5px; padding: 10px 0; } }
 #pull .stage path[fill] { stroke-width: 4px; stroke-linejoin: round; stroke: url(#film); }
 @media (max-width: 380px) { #pull .say .pop b { font-size: 21.5px; } #pull .pop a { padding: 8px 11px; font-size: 14px; } }
+/* the small window about the news */
+#ask { position: fixed; z-index: 4; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; padding: 16px 44px 16px 14px; background: #fff; color: var(--text); border: 2px solid #052d50; border-radius: 18px; opacity: 0; transform: translateY(30px); transition: transform .4s ease-out, opacity .3s; }
+#ask[hidden] { display: none; } #ask:not(.on) { pointer-events: none; } #ask.on { opacity: 1; transform: none; }
+#ask .me { position: relative; left: 0; bottom: auto; height: 74px; width: 72px; } #ask .me img { position: absolute; left: 0; top: 0; height: 100%; width: auto; max-width: none; }
+#ask b { display: block; font-family: var(--head); font-weight: var(--headw); font-size: 21px; line-height: 1.2; letter-spacing: var(--track); } #ask p { margin: 3px 0 10px; font-size: 15px; line-height: 1.35; } #ask a { display: inline-block; padding: 8px 16px; border-radius: 30px; background: #052d50; color: #fff; font-size: 15px; line-height: 1.3; text-decoration: none; }
+#ask button { position: absolute; right: 0; top: 0; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #052d50; cursor: pointer; } #ask button svg { display: block; width: 20px; height: 20px; margin: auto; }
+@media (min-width: 760px) { #ask { left: auto; right: 28px; bottom: 28px; width: 372px; } }
+@media (prefers-reduced-motion: reduce) { #ask { transition: opacity .01s; } }
+@media (prefers-reduced-motion: no-preference) { #ask.on .me { animation: ask-hop 2.4s .5s infinite; } #ask.on .me img:nth-child(2) { animation: ask-left 2.4s .5s infinite; } #ask.on .me img:nth-child(3) { animation: ask-right 2.4s .5s infinite; } }
+@keyframes ask-hop { 0%, 19%, 38%, 100% { transform: none; animation-timing-function: cubic-bezier(.2, .6, .5, 1); } 9.5%, 28.5% { transform: translateY(-13px); animation-timing-function: cubic-bezier(.5, 0, .8, .4); } }
+@keyframes ask-left { 0%, 19%, 38%, 100% { transform: none; } 9.5%, 28.5% { transform: rotate(18deg); } }
+@keyframes ask-right { 0%, 19%, 38%, 100% { transform: none; } 9.5%, 28.5% { transform: rotate(-18deg); } }
