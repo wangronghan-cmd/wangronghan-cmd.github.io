@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://wangronghan-cmd.github.io/">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="images/favicon.png?v=2">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=39">
 <script>
 /* Opening: the video fills the screen for 2 seconds, then the page appears slowly.
    It is skipped for visitors who ask for less motion and for links to a section. */
@@ -240,7 +240,7 @@ if (!location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').mat
 <div class="say" aria-live="polite"><p class="pop"><b>Get in touch</b><a href="mailto:wangronghan@edu.ulisboa.pt" tabindex="-1">Write an email</a></p><p>Pull the film to say what it is about.</p></div>
 </div>
 <p class="mail"><a href="mailto:wangronghan@edu.ulisboa.pt">wangronghan<wbr>@edu.ulisboa.pt</a></p>
-      <p><a href="mailto:wangronghan@edu.ulisboa.pt?subject=Subscribe%20to%20news&amp;body=Hello%20Ronghan%2C%0D%0A%0D%0APlease%20send%20me%20news%20about%20papers%2C%20exhibitions%20and%20talks.%0D%0A">Subscribe to news</a> on papers, exhibitions and talks.</p>
+      <p><a href="https://buttondown.com/ronghan">Subscribe to news</a> on papers, exhibitions and talks.</p>
       <div class="places">
         <p>CIAUD, Lisbon School of Architecture<br>University of Lisbon, Portugal</p>
         <p>Department of Sport and Human Movement&nbsp;Science<br>University of Vienna, Austria</p>
@@ -257,7 +257,8 @@ if (!location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').mat
 <div id="ask" role="dialog" aria-label="Subscribe to news" hidden>
 <div class="me" aria-hidden="true"><img src="images/phd-me-white.png" alt=""><img src="images/phd-me-leg-left.png" alt=""><img src="images/phd-me-leg-right.png" alt=""></div>
 <img class="st s1" src="images/star-hand.png" alt=""><img class="st s2" src="images/star-hand.png" alt="">
-<div class="says"><b>Stay in touch?</b><p>News on papers, exhibitions and talks.</p><a href="mailto:wangronghan@edu.ulisboa.pt?subject=Subscribe%20to%20news&amp;body=Hello%20Ronghan%2C%0D%0A%0D%0APlease%20send%20me%20news%20about%20papers%2C%20exhibitions%20and%20talks.%0D%0A">Subscribe</a><img class="st s3" src="images/asterisk-hand.png" alt="">
+<div class="says"><b>Stay in touch?</b><p>News on papers, exhibitions and talks. Unsubscribe at any time.</p>
+<form action="https://buttondown.com/api/emails/embed-subscribe/ronghan" method="post"><input type="email" name="email" required autocomplete="email" placeholder="Your e-mail" aria-label="Your e-mail"><button type="submit">Subscribe</button></form><img class="st s3" src="images/asterisk-hand.png" alt="">
 <button type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 </div>
 
@@ -441,11 +442,11 @@ if (!location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').mat
   function show(yes) { if (yes === open) { return; } open = yes; if (yes) { ask.hidden = false; ask.offsetWidth; } ask.className = yes ? 'on' : ''; }
   function finish() { done = true; show(false); try { sessionStorage.setItem('asked', '1'); } catch (e) { /* see above */ } }
   function look() {
-    if (done) { return; } var h = window.innerHeight, a = start.getBoundingClientRect().top < h * 0.5, b = end.getBoundingClientRect().top < h * 0.25;
+    if (done || (open && ask.contains(document.activeElement))) { return; } var h = window.innerHeight, a = start.getBoundingClientRect().top < h * 0.5, b = end.getBoundingClientRect().top < h * 0.25;
     if (open && b) { finish(); } else if (a && !b) { show(true); } else if (!a) { show(false); }
   }
   ask.addEventListener('transitionend', function () { if (!open) { ask.hidden = true; } });
-  ask.querySelector('button').addEventListener('click', finish); ask.querySelector('a').addEventListener('click', finish);
+  ask.querySelector('button[type=button]').addEventListener('click', finish); ask.querySelector('form').addEventListener('submit', function () { setTimeout(finish, 300); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) { finish(); } });
   window.addEventListener('scroll', look, { passive: true });
 })();
